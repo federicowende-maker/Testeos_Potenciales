@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(bq query *)",
+      "Bash(bq ls *)",
+      "Bash(bq show *)",
+      "Bash(bq head *)",
+      "Read(/.claude/agents/riesgo-tcmp-refs/**)",
+      "Read(/consultas/**)",
+      "Read(/resultados/**)",
+      "Read(/fichas/**)",
+      "Edit(/consultas/**)",
+      "Edit(/resultados/**)",
+      "Edit(/fichas/**)"
+    ],
+    "deny": [
+      "Bash(bq load *)",
+      "Bash(bq mk *)",
+      "Bash(bq rm *)",
+      "Bash(bq cp *)",
+      "Bash(bq extract *)",
+      "Bash(brew *)",
+      "Bash(pip *)",
+      "Bash(pip3 *)",
+      "Bash(npm *)",
+      "Bash(curl *)"
+    ]
+  }
+}
