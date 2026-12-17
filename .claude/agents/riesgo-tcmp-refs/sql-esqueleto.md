@@ -1,6 +1,6 @@
 # Esqueletos de SQL (agregado, sin filas por usuario)
 
-No se conocen los nombres reales de tablas y campos. **No inventarlos.** Orden de trabajo:
+Las tablas reales de `meli-bi-data` están en `instructivo-tcmp.md` (sección 3): `SBOX_CREDITS_SB.RBA_TC_MLA_snapshot_funnel` (killers, rating, Nosis; `snapshot_date = '2026-12-07'`), `SBOX_CREDITS_SB.ft119_funnel_dash_mla_base` (rating TC V1 de respaldo) y `SBOX_CREDITS_SB.ah984_dash_metricas` (TC emitidas y Over30, una fila por usuario × mob). Los campos de killers son `KILLER_*`; los de Over30 por saldo son `PORT_LC_OVER30_TOTAL_EOP_3m` y `mob_PORT_LC_TOTAL_EOP_3m`. **No inventar campos que no estén ahí**: validarlos con `bq show --schema`. Orden de trabajo:
 1. Buscar en el repo (`*.sql`) la query que generó el Grid y replicar su estructura de CTEs (universo → killers → emisiones → Nosis).
 2. Si no está, descubrir el esquema con `bq ls` / `bq show --schema` o preguntarle a Fede.
 3. Reemplazar los `<PLACEHOLDERS>` recién entonces.
@@ -66,16 +66,18 @@ Chequeo de cierre: los tres grupos del Grid, corridos con la misma lógica, debe
 ```sql
 SELECT  rating_tc, segmento_cc, flag_hipotesis,
         COUNT(*)                                   AS emisiones,
-        COUNTIF(over30_m3)                         AS mora_m3,
-        SAFE_DIVIDE(COUNTIF(over30_m3), COUNT(*))  AS over30_m3,
+        COUNTIF(PORT_LC_OVER30_TOTAL_EOP_3m > 0)   AS usuarios_en_mora_m3,
+        SAFE_DIVIDE(SUM(PORT_LC_OVER30_TOTAL_EOP_3m), SUM(mob_PORT_LC_TOTAL_EOP_3m)) AS over30_m3_saldo,  -- Over30 por saldo
+        SAFE_DIVIDE(COUNTIF(PORT_LC_OVER30_TOTAL_EOP_3m > 0), COUNT(*))              AS pct_usuarios_mora,
+        SAFE_DIVIDE(SUM(PORT_LC_OVER30_TOTAL_EOP_3m), COUNT(*))                      AS mora_por_tarjeta,
         -- Solo cohortes con MOB 6 / MOB 12 cerrado a la fecha de corte
         SAFE_DIVIDE(COUNTIF(bueno_mob6), COUNTIF(mob6_cerrado))   AS tasa_buenos_mob6,
         SAFE_DIVIDE(COUNTIF(dc_mob12),   COUNTIF(mob12_cerrado))  AS dc_mob12
-FROM    <BASE_EMISIONES_CON_ATRIBUTOS_AL_EMITIR>
-WHERE   fecha_emision BETWEEN <DESDE> AND <HASTA>      -- Grid: jul-2025 a ago-2026 con MOB 3 cerrado
+FROM    `meli-bi-data.SBOX_CREDITS_SB.ah984_dash_metricas`   -- mob = 3 para Over30 M3; validar campos con bq show --schema
+WHERE   mob = 3 AND fecha_emision BETWEEN <DESDE> AND <HASTA>      -- Grid: jul-2025 a ago-2026 con MOB 3 cerrado
 GROUP BY 1,2,3;
 ```
-`bueno_mob6` y `dc_mob12`: usar solo las definiciones confirmadas por Fede (umbral de mora de DC, criterio de buenos). No extrapolar MOB 12 desde MOB 3.
+Over30 M3 se calcula **por saldo** (primero se suma el grupo y después se divide) y se reporta siempre junto con % de usuarios en mora y $ en mora por tarjeta. Las columnas `bueno_mob6`/`dc_mob12` no están confirmadas en la tabla: verificar si hay filas con `mob = 6` / `mob = 12`; si no, "sin cobertura". `bueno_mob6` y `dc_mob12`: usar solo las definiciones confirmadas por Fede (umbral de mora de DC, criterio de buenos). No extrapolar MOB 12 desde MOB 3.
 
 ## 3. Nosis por bandas, universo completo
 ```sql

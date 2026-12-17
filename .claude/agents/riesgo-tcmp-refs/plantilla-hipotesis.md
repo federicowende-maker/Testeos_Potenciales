@@ -31,8 +31,8 @@ Usar tal cual. Si un campo no se puede completar con datos agregados que Fede pe
 | TC +$500k (3 de 3) | | | |
 
 ### 6. Evidencia de riesgo
-| Corte | Over30 M3 grupo | Over30 M3 resto | Emisiones / mora | ¿Ordena? |
-|---|---:|---:|---|---|
+| Corte (rating TC V1 × segmento) | Over30 M3 por saldo grupo | Over30 M3 por saldo resto | % usuarios en mora (grupo / resto) | $ en mora por tarjeta (grupo / resto) | Emitidos / malos | ¿Evaluable? ¿Ordena? |
+|---|---:|---:|---:|---:|---|---|
 Control de mezcla (igual rating TC × segmento): <tabla o resumen; ¿se sostiene en cada celda?>
 
 ### 7. Madurez

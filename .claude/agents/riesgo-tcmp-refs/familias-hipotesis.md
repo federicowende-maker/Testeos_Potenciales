@@ -22,9 +22,13 @@ Cuidado: puede ser señal opuesta según el emisor y la cuotificación; segmenta
 ## C. Otras señales con respaldo histórico
 Solo entran si hay evidencia agregada previa (Grid, BAU, análisis anteriores) que las respalde. Ejemplos a evaluar: antigüedad y uso de cuenta MP, uso de QR/transferencias, inversiones, historial de financiamiento previo y pago, relación con CC. Si no hay respaldo, listarlas como "a explorar" sin ficha.
 
+## Ya descartado por el equipo (no ordena por usuario)
+Heavy users de Marketplace · gasto con TC de otros bancos · power user de la app · Tier/NISE · Nosis 600+ · inversiones · créditos MP, préstamo personal, BNPL y seguros (tienen más mora). Detalle en `instructivo-tcmp.md` §6. Una variante de A o B que caiga acá solo pasa como hipótesis si documenta qué agrega y por qué no repite el descarte (p. ej. otra ventana, otra medición de constancia o peso sobre el total pagado).
+La "Propuesta C" (dinero en cuenta >= 50% del gasto en MP, ~2,45M incrementales con Nosis 300+) no está en el Grid: medir solapamiento contra ella.
+
 ## Criterios mínimos para que algo califique como hipótesis
 1. Regla reproducible con definiciones explícitas.
 2. Volumen testeable incremental relevante después de killers.
 3. Mecanismo de negocio plausible para que ordene riesgo.
-4. Evidencia agregada que se sostenga a igual rating TC × segmento (no solo mezcla).
+4. Evidencia agregada que se sostenga a igual rating TC × segmento (no solo mezcla), con las tres métricas (Over30 por saldo, % usuarios en mora, $ en mora por tarjeta) y ratings evaluables (>= 1.000 emitidos por grupo, >= 40 malos).
 5. Cobertura de cohortes declarada (MOB 3, 6, 12).

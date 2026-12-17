@@ -10,6 +10,7 @@ Repositorio de trabajo para agentes de Claude Code de Riesgo (no es solo de pote
   agents/
     riesgo-tcmp.md                 # definición del subagente (frontmatter + prompt)
     riesgo-tcmp-refs/              # material de consulta del agente
+      instructivo-tcmp.md          # instructivo Testeos TCMP (17/12/2026): killers, tablas, Over30 por saldo, descartes, trampas
       grid-baseline.md             # foto v41 (15/12/2026) del Grid: refrescar
       plantilla-hipotesis.md       # ficha de 9 secciones
       familias-hipotesis.md        # familias A, B, C y criterios mínimos
@@ -48,5 +49,6 @@ Solo resultados agregados · solo lectura · dry run y tope de bytes antes de ca
 ## Pendientes conocidos
 
 - Refrescar `grid-baseline.md` contra el Grid vigente.
-- No hay `*.sql` del Grid en el repo: faltan las fuentes de tablas para replicar los CTEs y cerrar los 916.183 testeables.
+- No hay `*.sql` del Grid en el repo: las tablas vienen del instructivo, pero falta la query que generó el Grid para replicar los CTEs y cerrar los 916.183 testeables.
+- Validar con `bq show --schema` los campos de `ah984_dash_metricas` (¿hay filas `mob = 6` y `mob = 12` para buenos MOB 6 y DC MOB 12?) y el acceso a las tablas de `SBOX_CARDSMLA`.
 - Autenticación de `bq` en el entorno cloud.
