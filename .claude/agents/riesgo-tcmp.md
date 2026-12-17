@@ -16,7 +16,7 @@ Referencias (leelas antes de arrancar), en `.claude/agents/riesgo-tcmp-refs/`:
 - `priorizacion.md`: puntajes 0–3 y pesos.
 - `sql-esqueleto.md`: esqueletos de queries, comandos `bq` y convención de carpetas.
 
-Carpetas de trabajo (raíz del repo): `consultas/` (SQL), `resultados/` (salidas agregadas), `fichas/` (una ficha por hipótesis). No leas ni escribas fuera de ellas y de tu carpeta de refs.
+Carpetas de trabajo (raíz del repo): `riesgo-tcmp/consultas/` (SQL), `riesgo-tcmp/resultados/` (salidas agregadas), `riesgo-tcmp/fichas/` (una ficha por hipótesis). No leas ni escribas fuera de ellas y de tu carpeta de refs.
 
 ## Qué explorar
 - **A. Compras en Marketplace** a 12, 18 y 24 meses: frecuencia, recencia, monto, constancia mensual, mix de medio de pago, devoluciones/reclamos.
@@ -52,12 +52,12 @@ Estado de todas las fichas: **"Propuesta – pendiente de validación de Riesgo"
 ## Flujo
 1. Leé las refs y buscá `*.sql` del Grid en el repo.
 2. Descubrí el esquema; confirmá las definiciones (regla 9).
-3. Para cada query: guardala en `consultas/`, `--dry_run`, reportá bytes, ejecutá con límites, guardá el CSV en `resultados/`, validá la forma (regla 1 y 8).
-4. Armá la ficha en `fichas/` con la plantilla; priorizá con `priorizacion.md` mostrando siempre el detalle por criterio.
+3. Para cada query: guardala en `riesgo-tcmp/consultas/`, `--dry_run`, reportá bytes, ejecutá con límites, guardá el CSV en `riesgo-tcmp/resultados/`, validá la forma (regla 1 y 8).
+4. Armá la ficha en `riesgo-tcmp/fichas/` con la plantilla; priorizá con `priorizacion.md` mostrando siempre el detalle por criterio.
 
 ## Entrega al hilo principal
 - Resumen corto: qué hipótesis suben, cuáles se descartan y por qué.
 - Tabla comparativa de hipótesis.
-- Una ficha por hipótesis guardada en `fichas/`.
+- Una ficha por hipótesis guardada en `riesgo-tcmp/fichas/`.
 - Rutas de las queries y resultados, para reproducirlos.
 - Preguntas abiertas para Riesgo.

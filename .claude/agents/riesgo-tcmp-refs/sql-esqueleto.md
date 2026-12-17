@@ -6,9 +6,9 @@ No se conocen los nombres reales de tablas y campos. **No inventarlos.** Orden d
 3. Reemplazar los `<PLACEHOLDERS>` recién entonces.
 
 ## Convención de carpetas (raíz del repo)
-- `consultas/`  → SQL, un archivo por query: `H<N>_<tema>_<AAAAMMDD>.sql`
-- `resultados/` → salida agregada, mismo nombre base: `.csv` (nunca filas por usuario)
-- `fichas/`     → una ficha por hipótesis: `H<N>_<nombre-corto>.md`
+- `riesgo-tcmp/consultas/`  → SQL, un archivo por query: `H<N>_<tema>_<AAAAMMDD>.sql`
+- `riesgo-tcmp/resultados/` → salida agregada, mismo nombre base: `.csv` (nunca filas por usuario)
+- `riesgo-tcmp/fichas/`     → una ficha por hipótesis: `H<N>_<nombre-corto>.md`
 
 Cada ficha cita la ruta de la query y del resultado para reproducir.
 
@@ -19,16 +19,16 @@ bq ls --max_results=100 meli-bi-data:<DATASET>
 bq show --schema --format=prettyjson meli-bi-data:<DATASET>.<TABLA>
 
 # 2) Dry run SIEMPRE antes de ejecutar: reportar bytes
-bq query --project_id=meli-bi-data --use_legacy_sql=false --dry_run < consultas/<archivo>.sql
+bq query --project_id=meli-bi-data --use_legacy_sql=false --dry_run < riesgo-tcmp/consultas/<archivo>.sql
 
 # 3) Ejecutar solo si <= 100 GB estimados (si no, frenar y consultar). 100 GB = 107374182400 bytes
 bq query --project_id=meli-bi-data --use_legacy_sql=false \
   --maximum_bytes_billed=107374182400 --max_rows=500 --format=csv \
-  < consultas/<archivo>.sql > resultados/<archivo>.csv
+  < riesgo-tcmp/consultas/<archivo>.sql > riesgo-tcmp/resultados/<archivo>.csv
 
 # 4) Validar forma: encabezado y cantidad de filas (sin leer filas con identificadores)
-head -1 resultados/<archivo>.csv
-wc -l resultados/<archivo>.csv
+head -1 riesgo-tcmp/resultados/<archivo>.csv
+wc -l riesgo-tcmp/resultados/<archivo>.csv
 ```
 Si el encabezado trae `user_id`, `cus_cust_id`, DNI, CUIL, score individual o una fila por usuario: **no leer el contenido**, `rm` del archivo y reescribir la query con `GROUP BY`.
 

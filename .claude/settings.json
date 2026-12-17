@@ -6,12 +6,12 @@
       "Bash(bq show *)",
       "Bash(bq head *)",
       "Read(/.claude/agents/riesgo-tcmp-refs/**)",
-      "Read(/consultas/**)",
-      "Read(/resultados/**)",
-      "Read(/fichas/**)",
-      "Edit(/consultas/**)",
-      "Edit(/resultados/**)",
-      "Edit(/fichas/**)"
+      "Read(/riesgo-tcmp/consultas/**)",
+      "Read(/riesgo-tcmp/resultados/**)",
+      "Read(/riesgo-tcmp/fichas/**)",
+      "Edit(/riesgo-tcmp/consultas/**)",
+      "Edit(/riesgo-tcmp/resultados/**)",
+      "Edit(/riesgo-tcmp/fichas/**)"
     ],
     "deny": [
       "Bash(bq load *)",
